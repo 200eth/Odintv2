@@ -35,6 +35,14 @@ const Header = () => {
     setActiveDropdown(activeDropdown === dropdown ? null : dropdown);
   };
 
+  const handleMouseEnter = (dropdown: string) => {
+    setActiveDropdown(dropdown);
+  };
+
+  const handleMouseLeave = () => {
+    setActiveDropdown(null);
+  };
+
   const handleLinkClick = () => {
     setActiveDropdown(null);
   };
@@ -87,27 +95,14 @@ const Header = () => {
     { title: 'Other Industries', href: '/industries/other-industries' },
   ];
 
-  const DropdownMenu = ({ items, isOpen }: { items: { title: string; href: string }[]; isOpen: boolean }) => (
-    <div className={`absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 transition-all duration-200 ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
-      {items.map((item, index) => (
-        <Link prefetch={false}
-          key={index}
-          href={item.href}
-          onClick={handleLinkClick}
-          className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors duration-150"
-        >
-          {item.title}
-        </Link>
-      ))}
-    </div>
-  );
+  // DropdownMenu is no longer used; inline menus with group-hover instead
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" prefetch={false} className="flex items-center space-x-3">
+          <Link href="/" className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">L</span>
             </div>
@@ -119,15 +114,19 @@ const Header = () => {
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center space-x-8" ref={dropdownRef}>
-            <Link href="/platform" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/platform" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               Platform
             </Link>
-            <Link href="/modules" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/modules" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               Modules
             </Link>
             
             {/* Features Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter('features')}
+              onMouseLeave={handleMouseLeave}
+            >
               <button
                 onClick={() => handleDropdownClick('features')}
                 className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150"
@@ -137,11 +136,26 @@ const Header = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <DropdownMenu items={featuresItems} isOpen={activeDropdown === 'features'} />
+              <div className={`absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 transition-all duration-200 ${activeDropdown === 'features' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+                {featuresItems.map((item, index) => (
+                  <Link
+                    key={index}
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* Solutions Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter('solutions')}
+              onMouseLeave={handleMouseLeave}
+            >
               <button
                 onClick={() => handleDropdownClick('solutions')}
                 className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150"
@@ -151,11 +165,26 @@ const Header = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <DropdownMenu items={solutionsItems} isOpen={activeDropdown === 'solutions'} />
+              <div className={`absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 transition-all duration-200 ${activeDropdown === 'solutions' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+                {solutionsItems.map((item, index) => (
+                  <Link
+                    key={index}
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* Industries Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter('industries')}
+              onMouseLeave={handleMouseLeave}
+            >
               <button
                 onClick={() => handleDropdownClick('industries')}
                 className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150"
@@ -165,26 +194,37 @@ const Header = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <DropdownMenu items={industriesItems} isOpen={activeDropdown === 'industries'} />
+              <div className={`absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 transition-all duration-200 ${activeDropdown === 'industries' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+                {industriesItems.map((item, index) => (
+                  <Link prefetch={false}
+                    key={index}
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <Link href="/getting-started" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/getting-started" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               Getting Started
             </Link>
-            <Link href="/resources" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/resources" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               Resources
             </Link>
-            <Link href="/about-us" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/about-us" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               About Us
             </Link>
           </nav>
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link href="/contact-us" prefetch={false} className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
+            <Link href="/contact-us" className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-150">
               Contact Us
             </Link>
-            <Link href="/careers" prefetch={false} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-150 font-medium">
+            <Link href="/careers" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-150 font-medium">
               Careers
             </Link>
           </div>
