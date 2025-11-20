@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 
 const Header = () => {
@@ -107,24 +108,33 @@ const Header = () => {
   return (
     <header className={`bg-white sticky top-0 z-50 backdrop-blur-sm transition-all duration-300 ${isScrolled ? 'shadow-lg border-b border-gray-200 bg-white/98' : 'shadow-sm border-b border-gray-100 bg-white/95'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-4 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
-              <span className="text-white font-bold text-lg">L</span>
-            </div>
-            <div className="leading-tight">
-              <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">Lucent</h1>
-              <p className="text-xs text-gray-500 font-medium">by Odint Technologies</p>
-            </div>
-          </Link>
+        <div className="flex items-center h-20">
+          {/* Logo Section */}
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center space-x-3 group">
+              <div className="w-10 h-10 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
+                <Image
+                  src="/lucent-logo-v3.png"
+                  alt="Lucent Logo"
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-contain"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col justify-center">
+                <h1 className="text-2xl font-semibold text-gray-900 tracking-tight leading-none">Lucent</h1>
+                <p className="text-xs text-gray-500 font-medium italic leading-none mt-0.5">by Odint Technologies</p>
+              </div>
+            </Link>
+          </div>
 
-          {/* Navigation */}
-          <nav className="hidden md:flex items-center space-x-6" ref={dropdownRef}>
-            <Link href="/platform" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
+          {/* Navigation Section - Left Aligned */}
+          <nav className="hidden md:flex items-center ml-8" ref={dropdownRef}>
+            <Link href="/platform" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Platform
             </Link>
-            <Link href="/modules" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
+            <Link href="/modules" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Modules
             </Link>
             
@@ -136,10 +146,9 @@ const Header = () => {
             >
               <button
                 onClick={() => handleDropdownClick('features')}
-                className="flex items-center space-x-2 text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 group focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg px-2 py-1"
+                className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 text-sm mr-6"
               >
-                <span>Features</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === 'features' ? 'rotate-180' : ''} group-hover:text-blue-600`} />
+                Features
               </button>
               <div className={`absolute top-full left-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transition-all duration-200 ${activeDropdown === 'features' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
                 {featuresItems.map((item, index) => (
@@ -163,10 +172,9 @@ const Header = () => {
             >
               <button
                 onClick={() => handleDropdownClick('solutions')}
-                className="flex items-center space-x-2 text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 group focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg px-2 py-1"
+                className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 text-sm mr-6"
               >
-                <span>Solutions</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === 'solutions' ? 'rotate-180' : ''} group-hover:text-blue-600`} />
+                Solutions
               </button>
               <div className={`absolute top-full left-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transition-all duration-200 ${activeDropdown === 'solutions' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
                 {solutionsItems.map((item, index) => (
@@ -191,10 +199,9 @@ const Header = () => {
             >
               <button
                 onClick={() => handleDropdownClick('industries')}
-                className="flex items-center space-x-2 text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 group focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg px-2 py-1"
+                className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 text-sm mr-6"
               >
-                <span>Industries</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === 'industries' ? 'rotate-180' : ''} group-hover:text-blue-600`} />
+                Industries
               </button>
               <div className={`absolute top-full left-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transition-all duration-200 ${activeDropdown === 'industries' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
                 {industriesItems.map((item, index) => (
@@ -211,26 +218,25 @@ const Header = () => {
               </div>
             </div>
 
-            <Link href="/getting-started" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
+            <Link href="/getting-started" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Getting Started
             </Link>
-            <Link href="/resources" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
+            <Link href="/resources" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Resources
             </Link>
-            <Link href="/about-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
+            <Link href="/about-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               About Us
+            </Link>
+            <Link href="/contact-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+              Contact Us
+            </Link>
+            <Link href="/careers" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm">
+              Careers
             </Link>
           </nav>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-3">
-            <Link href="/contact-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105">
-              Contact Us
-            </Link>
-            <Link href="/careers" className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-5 py-2.5 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-200 font-semibold shadow-sm hover:shadow-md hover:scale-105">
-              Careers
-            </Link>
-          </div>
+          {/* Right section - Empty for now */}
+          <div className="flex-1"></div>
 
           {/* Mobile menu button */}
           <div className="md:hidden">
