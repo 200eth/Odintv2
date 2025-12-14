@@ -8,7 +8,13 @@ export default function ConsoleFilter() {
     const originalWarn = console.warn
     const shouldSilence = (args: unknown[]) => {
       const text = args
-        .map(a => (typeof a === 'string' ? a : ''))
+        .map(a => {
+          if (typeof a === 'string') return a
+          if (a && typeof a === 'object' && 'message' in (a as any)) {
+            try { return String((a as any).message) } catch { return '' }
+          }
+          try { return String(a ?? '') } catch { return '' }
+        })
         .join(' ')
         .toLowerCase()
       if (text.includes('net::err_aborted') && text.includes('?_rsc=')) return true
