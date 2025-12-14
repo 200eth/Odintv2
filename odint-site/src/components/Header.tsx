@@ -111,7 +111,7 @@ const Header = () => {
         <div className="flex items-center h-20">
           {/* Logo Section */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-3 group">
+            <Link prefetch={false} href="/" className="flex items-center space-x-3 group">
               <div className="w-10 h-10 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
                 <Image
                   src="/lucent-logo-v3.png"
@@ -131,10 +131,10 @@ const Header = () => {
 
           {/* Navigation Section - Left Aligned */}
           <nav className="hidden md:flex items-center ml-8" ref={dropdownRef}>
-            <Link href="/platform" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+            <Link prefetch={false} href="/platform" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Platform
             </Link>
-            <Link href="/modules" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+            <Link prefetch={false} href="/modules" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Modules
             </Link>
             
@@ -155,6 +155,7 @@ const Header = () => {
                   <Link
                     key={index}
                     href={item.href}
+                    prefetch={false}
                     onClick={handleLinkClick}
                     className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 rounded-lg mx-2 group/item focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                   >
@@ -181,6 +182,7 @@ const Header = () => {
                   <Link
                     key={index}
                     href={item.href}
+                    prefetch={false}
                     onClick={handleLinkClick}
                     className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 rounded-lg mx-2 group/item focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                     style={{ animationDelay: `${index * 50}ms` }}
@@ -208,6 +210,7 @@ const Header = () => {
                   <Link
                     key={index}
                     href={item.href}
+                    prefetch={false}
                     onClick={handleLinkClick}
                     className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 rounded-lg mx-2 group/item focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
                     style={{ animationDelay: `${index * 50}ms` }}
@@ -218,19 +221,17 @@ const Header = () => {
               </div>
             </div>
 
-            <Link href="/getting-started" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
-              Getting Started
-            </Link>
-            <Link href="/resources" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+            
+            <Link prefetch={false} href="/resources" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Resources
             </Link>
-            <Link href="/about-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+            <Link prefetch={false} href="/about-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               About Us
             </Link>
-            <Link href="/contact-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
+            <Link prefetch={false} href="/contact-us" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm mr-6">
               Contact Us
             </Link>
-            <Link href="/careers" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm">
+            <Link prefetch={false} href="/careers" className="text-gray-600 hover:text-blue-600 font-bold transition-all duration-200 hover:scale-105 text-sm">
               Careers
             </Link>
           </nav>

@@ -1,4 +1,6 @@
-import { Shield, Zap, Lock, Eye, Bell, TrendingUp } from 'lucide-react';
+import { Shield, Zap, Lock, Eye, Bell, TrendingUp, Globe, KeyRound, BadgeAlert, Bug, CreditCard, UserSearch, Search, ListChecks } from 'lucide-react';
+export const dynamic = 'force-static';
+import BentoGrid from '@/components/BentoGrid';
 
 export default function ModulesPage() {
   return (
@@ -10,143 +12,70 @@ export default function ModulesPage() {
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
               Lucent Modules
             </h1>
-            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-              Comprehensive cybersecurity modules designed to protect your digital assets and ensure business continuity
+            <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto">
+              External intelligence that turns visibility into action. Discover risk, prioritize with GenAI context, and drive mitigation across your stack.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Modules Overview */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-4">
-              <Shield className="w-6 h-6 text-blue-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Threat Detection</h3>
-            <p className="text-gray-600 mb-4">
-              Advanced threat detection using AI and machine learning to identify and respond to cyber threats in real-time.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Real-time monitoring</li>
-              <li>• Behavioral analysis</li>
-              <li>• Threat intelligence</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4">
-              <Zap className="w-6 h-6 text-green-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Incident Response</h3>
-            <p className="text-gray-600 mb-4">
-              Automated incident response capabilities to minimize damage and restore normal operations quickly.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Automated workflows</li>
-              <li>• Playbook execution</li>
-              <li>• Recovery procedures</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-lg mb-4">
-              <Lock className="w-6 h-6 text-purple-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Access Control</h3>
-            <p className="text-gray-600 mb-4">
-              Comprehensive identity and access management to ensure only authorized users can access critical resources.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Multi-factor authentication</li>
-              <li>• Role-based permissions</li>
-              <li>• Single sign-on</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-red-100 rounded-lg mb-4">
-              <Eye className="w-6 h-6 text-red-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Security Monitoring</h3>
-            <p className="text-gray-600 mb-4">
-              24/7 security monitoring and surveillance to detect anomalies and potential security breaches.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Continuous monitoring</li>
-              <li>• Log analysis</li>
-              <li>• Anomaly detection</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-yellow-100 rounded-lg mb-4">
-              <Bell className="w-6 h-6 text-yellow-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Alert Management</h3>
-            <p className="text-gray-600 mb-4">
-              Intelligent alert management system that prioritizes and routes security alerts to the right teams.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Smart prioritization</li>
-              <li>• Automated routing</li>
-              <li>• Escalation procedures</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
-            <div className="flex items-center justify-center w-12 h-12 bg-indigo-100 rounded-lg mb-4">
-              <TrendingUp className="w-6 h-6 text-indigo-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Risk Assessment</h3>
-            <p className="text-gray-600 mb-4">
-              Comprehensive risk assessment and vulnerability management to identify and mitigate security risks.
-            </p>
-            <ul className="text-sm text-gray-600 space-y-2">
-              <li>• Vulnerability scanning</li>
-              <li>• Risk scoring</li>
-              <li>• Compliance reporting</li>
-            </ul>
-          </div>
-        </div>
+        <BentoGrid
+          items={[
+            {
+              title: 'External Attack Surface Management (EASM)',
+              description:
+                'Continuously discover and score external-facing assets to expose open ports, vulnerable services, and expired SSL. Track defined and auto-discovered assets. Identify access credentials tied to your estate and prioritize remediation with intelligence-driven scoring.',
+              icon: Globe,
+              variant: 'large',
+            },
+            {
+              title: 'Compromised Credentials',
+              description:
+                'Detect leaked emails and passwords across breaches, forums, markets, messaging apps, and info-stealer logs. Flag high-risk exposures for VIPs and critical roles. Stop account takeover before it begins.',
+              icon: KeyRound,
+            },
+            {
+              title: 'Phishing Intelligence',
+              description:
+                'Find impersonating domains, subdomain abuse, and suspicious SSL patterns to identify phishing kits early. Monitor permutations and lookalike domains at scale; accelerate takedown with infrastructure insights.',
+              icon: BadgeAlert,
+            },
+            {
+              title: 'Vulnerability Intelligence',
+              description:
+                'Monitor vulnerabilities tied to your stack—including trending CVEs and exploit trading. Prioritize patching based on exploitation chatter and sector relevance. See zero-day signals as actors market fresh exploits.',
+              icon: Bug,
+            },
+            {
+              title: 'Credit Card Fraud Mitigation',
+              description:
+                'Track underground trading of stolen cards linked to your institution. Use early alerts to cancel cards before monetization. Reduce losses and bolster customer trust.',
+              icon: CreditCard,
+            },
+            {
+              title: 'Threat Actor Profiling',
+              description:
+                'Generate dynamic profiles of actors across forums, social networks, and messaging channels. Review activity trends and extracted entities to anticipate TTPs and adjust defenses.',
+              icon: UserSearch,
+            },
+            {
+              title: 'Explore (Ad‑Hoc Intelligence)',
+              description:
+                'Run targeted queries for actors, domains, IPs, CVEs, exploits, and malware. Add results to your account data lake for correlation and enrichment. Answer new questions in minutes.',
+              icon: Search,
+            },
+            {
+              title: 'IOC Management',
+              description:
+                'Centralize IOCs from commercial and proprietary feeds with rich context. Enrich with actor links, malware families, geographies, and confidence. Export via CSV or TAXII to downstream controls.',
+              icon: ListChecks,
+            },
+          ]}
+        />
       </div>
 
-      {/* Integration Section */}
-      <div className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Seamless Integration
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Our modules integrate seamlessly with your existing infrastructure and security tools
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <h4 className="font-semibold text-gray-900">SIEM Integration</h4>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <h4 className="font-semibold text-gray-900">SOAR Platforms</h4>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <h4 className="font-semibold text-gray-900">Cloud Services</h4>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-                <h4 className="font-semibold text-gray-900">API Connectivity</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       {/* CTA Section */}
       <div className="bg-blue-900 text-white py-16">

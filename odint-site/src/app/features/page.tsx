@@ -1,4 +1,5 @@
 import Link from 'next/link';
+export const dynamic = 'force-static';
 import { Shield, Brain, Zap, Users, Cog, Workflow } from 'lucide-react';
 
 const features = [
@@ -67,6 +68,7 @@ export default function FeaturesPage() {
                 <Link
                   key={index}
                   href={feature.href}
+                  prefetch={false}
                   className={`group relative overflow-hidden rounded-2xl bg-white p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${
                     index === 0 ? 'md:col-span-2' : ''
                   }`}
@@ -104,6 +106,7 @@ export default function FeaturesPage() {
           </p>
           <Link
             href="/contact-us"
+            prefetch={false}
             className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200"
           >
             Get in Touch

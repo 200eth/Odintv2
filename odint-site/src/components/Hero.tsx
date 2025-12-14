@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 
 export default function Hero({
   title,
@@ -16,7 +16,14 @@ export default function Hero({
   return (
     <section className={`relative h-[48vh] md:h-[56vh] bg-gradient-to-r ${from} ${to} flex items-center`}> 
       {imageSrc && (
-        <Image src={imageSrc} alt="" fill className="object-cover opacity-25 mix-blend-overlay" priority />
+        <div className="absolute inset-0">
+          <SafeImage
+            src={imageSrc}
+            alt=""
+            className="w-full h-full object-cover opacity-25 mix-blend-overlay"
+            priority
+          />
+        </div>
       )}
       <div className="relative z-10 w-full">
         <div className="max-w-7xl mx-auto px-4">

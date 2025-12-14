@@ -1,21 +1,23 @@
 import Image from 'next/image'
+import SafeImage from '@/components/SafeImage'
+import Link from 'next/link'
+import { ShieldAlert, KeyRound, Search, ShieldCheck, LayoutDashboard } from 'lucide-react'
 
 export default function HealthcarePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative h-[62vh] bg-gradient-to-br from-green-900 to-green-700 flex items-center justify-center">
-        <Image
+        <SafeImage
           src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
           alt="Healthcare security"
-          fill
-          className="object-cover mix-blend-overlay opacity-20"
+          className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-20"
           priority
         />
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">Healthcare</h1>
           <p className="text-xl md:text-2xl mb-8 opacity-90">
-            HIPAA-compliant cybersecurity solutions for hospitals, clinics, and healthcare providers
+            Hospitals, clinics, and HealthTech face ransomware, credential theft, and exposed systems. Lucent delivers external intelligence, EASM, and guided takedowns to protect PHI and maintain trust.
           </p>
         </div>
       </section>
@@ -23,57 +25,52 @@ export default function HealthcarePage() {
       {/* Main Content */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
+          <div className="mb-16">
+            <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Key Vulnerabilities</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center bg-green-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 text-green-700"><ShieldAlert className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Ransomware & Supplier Risk</h3>
+                <p className="text-gray-600">Ransomware targeting PHI, legacy system exposure, and third party supplier risk.</p>
+              </div>
+              <div className="text-center bg-green-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 text-green-700"><KeyRound className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Phishing & Credentials</h3>
+                <p className="text-gray-600">Staff phishing and credential theft enable lateral movement and service disruption.</p>
+              </div>
+              <div className="text-center bg-green-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 text-green-700"><LayoutDashboard className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Compliance & Trust</h3>
+                <p className="text-gray-600">Compliance and patient trust demand fast, evidence based response.</p>
+              </div>
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Protect Patient Data and Systems
-              </h2>
-              <p className="text-lg text-gray-600 mb-6">
-                Lucent provides specialized cybersecurity solutions for healthcare organizations, 
-                ensuring HIPAA compliance and protecting sensitive patient health information 
-                from cyber threats and ransomware attacks.
-              </p>
-              <ul className="space-y-3 text-gray-600">
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
-                  HIPAA compliance and data protection
+            <div className="md:col-span-2 max-w-3xl mx-auto">
+              <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">What LUCENT can do for you</h2>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-700"><ShieldAlert className="h-5 w-5" /></span>
+                  <span>Monitor ransomware leak sites and markets for hospital mentions, stolen records, and initial access sales.</span>
                 </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
-                  Electronic health record (EHR) security
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-700"><KeyRound className="h-5 w-5" /></span>
+                  <span>Detect credential leaks tied to clinicians, admins, and vendors; auto prioritize VIP exposure.</span>
                 </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
-                  Medical device and IoT security
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-700"><Search className="h-5 w-5" /></span>
+                  <span>Use EASM to uncover exposed services, misconfigurations, and weak SSL on internet facing systems.</span>
                 </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-green-600 rounded-full mr-3"></div>
-                  Ransomware protection and recovery
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-700"><ShieldCheck className="h-5 w-5" /></span>
+                  <span>Identify phishing kits and fake patient portals; guide takedown and push IOCs to email and web gateways.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-700"><LayoutDashboard className="h-5 w-5" /></span>
+                  <span>Provide concise dashboards for leadership with task tracking to closure.</span>
                 </li>
               </ul>
-            </div>
-            <div className="bg-gray-100 rounded-lg p-8">
-              <div className="bg-white rounded-lg p-6 shadow-lg">
-                <h3 className="text-xl font-semibold mb-4">Healthcare Security Stats</h3>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">HIPAA Compliance</span>
-                    <span className="text-green-600 font-semibold">100%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Ransomware Protection</span>
-                    <span className="text-green-600 font-semibold">99.9%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Data Encryption</span>
-                    <span className="text-green-600 font-semibold">End-to-end</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Recovery Time</span>
-                    <span className="text-green-600 font-semibold">&lt; 4 hrs</span>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -115,15 +112,11 @@ export default function HealthcarePage() {
 
           {/* Call to Action */}
           <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-lg p-8 text-center text-white">
-            <h2 className="text-3xl font-bold mb-4">
-              Secure Your Healthcare Organization
-            </h2>
-            <p className="text-xl mb-6 opacity-90">
-              Protect patient data and ensure HIPAA compliance with healthcare-focused security solutions.
-            </p>
-            <button className="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+            <h2 className="text-3xl font-bold mb-4">Secure Your Healthcare Organization</h2>
+            <p className="text-xl mb-6 opacity-90">Protect patient data and ensure rapid, evidence‑based response.</p>
+            <Link prefetch={false} href="/about-us" aria-label="Get started with healthcare security" className="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
               Get Started with Healthcare Security
-            </button>
+            </Link>
           </div>
         </div>
       </section>

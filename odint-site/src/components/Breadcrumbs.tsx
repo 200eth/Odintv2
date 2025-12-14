@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 
 type Crumb = { label: string; href?: string };
 
@@ -10,9 +9,9 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
         {items.map((item, idx) => (
           <li key={idx} className="flex items-center">
             {item.href ? (
-              <Link prefetch={false} href={item.href} className="hover:text-blue-600">
+              <a href={item.href} className="hover:text-blue-600">
                 {item.label}
-              </Link>
+              </a>
             ) : (
               <span className="text-gray-900 font-medium">{item.label}</span>
             )}

@@ -1,21 +1,22 @@
 import Image from 'next/image'
+import SafeImage from '@/components/SafeImage'
+import { CreditCard, ShieldCheck, Search, BrainCircuit, Network, ShieldAlert, Server, FileCheck } from 'lucide-react'
 
 export default function FinancialServicesPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative h-[62vh] bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
-        <Image
+        <SafeImage
           src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
           alt="Financial services security"
-          fill
-          className="object-cover mix-blend-overlay opacity-20"
+          className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-20"
           priority
         />
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">Financial Services</h1>
           <p className="text-xl md:text-2xl mb-8 opacity-90">
-            Comprehensive cybersecurity solutions for banks, insurance companies, and financial institutions
+            Banks, Islamic banks, and eWallets face fast-moving fraud, brand impersonation, and exposed attack surfaces. Lucent delivers external threat intelligence, EASM, and AI-driven triage to reduce loss and meet regulatory expectations.
           </p>
         </div>
       </section>
@@ -23,93 +24,56 @@ export default function FinancialServicesPage() {
       {/* Main Content */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Secure Financial Operations
-              </h2>
-              <p className="text-lg text-gray-600 mb-6">
-                Lucent provides specialized cybersecurity solutions for financial institutions, 
-                addressing unique regulatory requirements and protecting sensitive financial data 
-                from sophisticated cyber threats.
-              </p>
-              <ul className="space-y-3 text-gray-600">
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                  PCI DSS compliance and payment security
-                </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                  Anti-money laundering (AML) protection
-                </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                  Trading platform security
-                </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                  Customer data protection and privacy
-                </li>
-              </ul>
-            </div>
-            <div className="bg-gray-100 rounded-lg p-8">
-              <div className="bg-white rounded-lg p-6 shadow-lg">
-                <h3 className="text-xl font-semibold mb-4">Financial Security Stats</h3>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Fraud Prevention</span>
-                    <span className="text-blue-600 font-semibold">99.9%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Compliance Coverage</span>
-                    <span className="text-blue-600 font-semibold">100%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Transaction Security</span>
-                    <span className="text-blue-600 font-semibold">Real-time</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-700">Risk Assessment</span>
-                    <span className="text-blue-600 font-semibold">Continuous</span>
-                  </div>
-                </div>
+          <div className="mb-16">
+            <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Key Vulnerabilities</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="text-center bg-blue-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><CreditCard className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Underground Card Trafficking</h3>
+                <p className="text-gray-600">Card and credential data appear on underground markets before legacy controls detect fraud.</p>
+              </div>
+              <div className="text-center bg-blue-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><ShieldAlert className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Phishing & Brand Abuse</h3>
+                <p className="text-gray-600">Phishing, look alike domains, and brand abuse drive account takeover and reputational loss.</p>
+              </div>
+              <div className="text-center bg-blue-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><Server className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Exposed Attack Surface</h3>
+                <p className="text-gray-600">Exposed internet-facing systems and misconfigurations create high-value entry points.</p>
+              </div>
+              <div className="text-center bg-blue-50 rounded-lg p-6">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-blue-700"><FileCheck className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold mb-2">Regulatory Pressure</h3>
+                <p className="text-gray-600">Regulators expect proactive, audit ready external threat intelligence and faster incident reporting.</p>
               </div>
             </div>
           </div>
-
-          {/* Industry Challenges */}
-          <div className="mb-16">
-            <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">
-              Financial Industry Challenges
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="bg-blue-100 rounded-lg p-6 mb-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg mx-auto mb-4"></div>
-                  <h3 className="text-xl font-semibold mb-2">Regulatory Compliance</h3>
-                  <p className="text-gray-600">
-                    Navigate complex regulatory requirements including SOX, PCI DSS, and GDPR
-                  </p>
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="bg-green-100 rounded-lg p-6 mb-4">
-                  <div className="w-12 h-12 bg-green-600 rounded-lg mx-auto mb-4"></div>
-                  <h3 className="text-xl font-semibold mb-2">Fraud Prevention</h3>
-                  <p className="text-gray-600">
-                    Advanced fraud detection and prevention for transactions and accounts
-                  </p>
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="bg-purple-100 rounded-lg p-6 mb-4">
-                  <div className="w-12 h-12 bg-purple-600 rounded-lg mx-auto mb-4"></div>
-                  <h3 className="text-xl font-semibold mb-2">Data Protection</h3>
-                  <p className="text-gray-600">
-                    Secure customer financial data and maintain privacy compliance
-                  </p>
-                </div>
-              </div>
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div className="md:col-span-2 max-w-3xl mx-auto">
+              <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">What LUCENT can do for you</h2>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><CreditCard className="h-5 w-5" /></span>
+                  <span>Track credit card trafficking, breach dumps, and info stealer logs to trigger preemptive card blocks and forced resets.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><ShieldCheck className="h-5 w-5" /></span>
+                  <span>Detect phishing kits and impersonating domains early; provide takedown guidance and exportable IOCs for blocking.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Search className="h-5 w-5" /></span>
+                  <span>Use EASM to discover exposed assets, open ports, and expired SSL; prioritize by active exploitation chatter.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><BrainCircuit className="h-5 w-5" /></span>
+                  <span>Apply GenAI scoring and MITRE ATT&CK mapping for rapid triage with executive/analyst dashboards and PDPA friendly reporting.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Network className="h-5 w-5" /></span>
+                  <span>Integrate via STIX/TAXII and REST APIs into SIEM/SOAR to automate investigation, resets, and network blocks.</span>
+                </li>
+              </ul>
             </div>
           </div>
 

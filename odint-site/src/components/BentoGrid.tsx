@@ -10,12 +10,12 @@ type Item = {
 
 export default function BentoGrid({ items }: { items: Item[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
       {items.map((item, i) => {
         const Icon = item.icon;
         const content = (
           <div
-            className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow ${
+            className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow h-full flex flex-col ${
               item.variant === "large" ? "md:col-span-2" : ""
             }`}
           >
@@ -32,11 +32,11 @@ export default function BentoGrid({ items }: { items: Item[] }) {
         );
 
         return item.href ? (
-          <Link prefetch={false} href={item.href} key={i} className="block">
+          <Link prefetch={false} href={item.href} key={i} className="block h-full">
             {content}
           </Link>
         ) : (
-          <div key={i}>{content}</div>
+          <div key={i} className="h-full">{content}</div>
         );
       })}
     </div>
